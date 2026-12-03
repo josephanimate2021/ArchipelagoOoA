@@ -285,7 +285,7 @@ class OracleOfAgesEntranceRandomizer_InsideLock(Choice):
     - fully_open : the exit always automatically open if reached from the inside
     NOTE : 
     * Does nothing if ER is fully disabled
-    * This doesn't include underwater entrances & symmetry city present. (They will always drown you if you don't have the mermaid suit or saved symettry city)
+    * This doesn't include underwater entrances & symmetry city present. (They will always drown you if you don't have the mermaid suit or saved symmetry city)
     * Bombable walls require you to have received bombs or bombchu without the need to use them and same goes for bushes and ember seeds
     * Library present will automatically open only with fully_open (this will open both past & present) and require you to find and open the past exit otherwise 
     * Exit to the cave behind moblin fort without destroying it will still block you in fully_open as it's linked to a location check

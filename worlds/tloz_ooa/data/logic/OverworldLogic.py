@@ -525,15 +525,8 @@ def make_overworld_logic(player: int, options: OracleOfAgesOptions):
         ])],
 
         [Inside("flipper tokay bomb cave"), Inside("flipper tokay cave stairs"), False, lambda state: all([
-        ooa_has_bracelet(state, player),
-        # to cross the water
-        any([
+            ooa_has_bracelet(state, player),
             ooa_can_swim(state, player, False),
-            all([
-                ooa_has_bombs(state, player),  # Not sure this work with bombchus...
-                ooa_can_jump_1_wide_liquid(state, player, False)
-                ])
-            ])
         ])],
 
         [Inside("flipper tokay cave stairs"), Inside("flipper tokay bomb cave"), False, lambda state: any([
@@ -548,16 +541,8 @@ def make_overworld_logic(player: int, options: OracleOfAgesOptions):
                 ooa_has_bombs(state, player),  # Not sure this work with bombchus...
                 ooa_can_jump_1_wide_liquid(state, player, False)
             ]),
-#can cause a softlock without bracelet / bombs so medium
-            all([
-                ooa_can_swim(state, player, False),
-                ooa_option_medium_logic(state, player),
-            ]),
-#can cause a softlock without feather & bombs or flippers so medium
-            all([
-                ooa_has_bracelet(state, player),
-                ooa_option_medium_logic(state, player),
-            ])
+            ooa_can_swim(state, player, False),
+            ooa_has_bracelet(state, player),
         ])],
 
         [Outside("flipper tokay cave stairs"), "tokay stolen satchel", True, None],
