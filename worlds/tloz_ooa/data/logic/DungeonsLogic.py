@@ -251,12 +251,14 @@ def make_d3_logic(player: int):
             ooa_has_seedshooter(state, player),
             ooa_can_jump_3_wide_pit(state, player, False),
             all([
-                ooa_option_medium_logic(state, player),
+                ooa_option_hard_logic(state, player),
                 ooa_can_toss_ring(state, player),
+                ooa_can_use_pegasus_seeds(state, player)
             ]),
             all([
                 ooa_option_hard_logic(state, player),
-                ooa_has_boomerang(state, player)
+                ooa_has_boomerang(state, player),
+                ooa_has_feather(state, player),
             ])
         ])],
         ["d3 crossing bridge room 1", "d3 between two bridge room", True, lambda state: ooa_has_small_keys(state, player, 3, 4)],

@@ -527,13 +527,7 @@ def make_overworld_logic(player: int, options: OracleOfAgesOptions):
         [Inside("flipper tokay bomb cave"), Inside("flipper tokay cave stairs"), False, lambda state: all([
         ooa_has_bracelet(state, player),
         # to cross the water
-        any([
-            ooa_can_swim(state, player, False),
-            all([
-                ooa_has_bombs(state, player),  # Not sure this work with bombchus...
-                ooa_can_jump_1_wide_liquid(state, player, False)
-                ])
-            ])
+        ooa_can_swim(state, player, False),
         ])],
 
         [Inside("flipper tokay cave stairs"), Inside("flipper tokay bomb cave"), False, lambda state: any([
@@ -1251,10 +1245,10 @@ def make_overworld_logic(player: int, options: OracleOfAgesOptions):
         ["rafton's raft", "zora village past spot", False, lambda state: state.has("_sea_cleaned", player)],
         ["zora village present", "zora village past", False, lambda state: ooa_can_switch_past_and_present(state, player)],
 
-        ["zora village past", Outside("past zora palace"), True, None],
-        ["zora village past", Outside("past underwater zora duplex left"), True, None],
-        ["zora village past", Outside("past underwater zora duplex right"), True, None],
-        ["zora village past", Outside("past underwater zora house"), True, None],
+        ["zora village past", Outside("past zora palace"), True, lambda state: ooa_can_travel_underwater(state, player)],
+        ["zora village past", Outside("past underwater zora duplex left"), True, lambda state: ooa_can_travel_underwater(state, player)],
+        ["zora village past", Outside("past underwater zora duplex right"), True, lambda state: ooa_can_travel_underwater(state, player)],
+        ["zora village past", Outside("past underwater zora house"), True, lambda state: ooa_can_travel_underwater(state, player)],
 
         [Inside("past underwater zora duplex left"), Inside("past underwater zora duplex right"), True, lambda state: ooa_can_travel_underwater(state, player)],
 
